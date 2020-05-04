@@ -8,20 +8,16 @@ This project should not be considered a framework. Coding is a discovery process
 * Macro level - The project architecture and design provides basic project structure and foundation for development.
 * Business logic - Defines an example Go packages that helps illustrate where value generating activities should reside and how the code will be delivered to clients.
 * Deployment and Operations - Integrates with CircleCI and GCP/GKE for serverless deployments.
-* Observability - Implements OpenCensus and Go standard library support to facilitate observability.
 
 ## Features
 
 This project contains the following features:
 
 * Minimal web, data and UI applications.
-* Middleware integration.
 * Database support using Dgraph and GraphQL.
-* Distributed logging and tracing.
-* Integration with Opencensus for enterprise-level observability.
 * Testing patterns.
 * Use of Docker, Docker Compose, and Makefiles.
-* Vendoring dependencies with Modules, requires Go 1.12 or higher.
+* Vendoring dependencies with Modules, requires Go 1.14 or higher.
 * Continuous deployment pipeline.
 * Serverless deployments.
 * Integration with CircleCI for enterprise-level CI/CD.
