@@ -91,14 +91,7 @@ This requires that `make up` has been run already in a different termal window.
 
 ### Running The UI
 
-A basic browser based UI exists.
+A basic browser based UI exists. This requires that `make up` and `make seed` has been run already in a different termal windows.
 
-```
-$ cd $HOME/code/travel
-$ make ui
-```
-
-This requires that `make up` and `make seed` has been run already in a different termal windows.
-
-TO run the website use `http://localhost`
+To run the website use `http://localhost`
 ![](https://github.com/dgraph-io/travel/blob/master/ui.jpeg)
