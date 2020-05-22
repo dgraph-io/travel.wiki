@@ -33,7 +33,7 @@ If you are having problems installing docker reach out or jump on [Gopher Slack]
 With Docker installed, navigate to the root of the project and run the test suite.
 
 ```
-$ cd $GOPATH/src/github.com/dgraph-io/travel
+$ cd $HOME/code/travel
 $ make test
 ```
 
@@ -54,14 +54,11 @@ $ make all
 
 ### Running The Project
 
-Navigate to the root of the project and use the `makefile` to run all of the services.
+The `make up` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services.
 
 ```
-$ cd $HOME/code/travel
 $ make up
 ```
-
-The `make up` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services.
 
 Default configuration is set for the developer environment which should be valid for most systems. Use the `docker-compose.yaml` file to configure the services differently if necessary. 
 
