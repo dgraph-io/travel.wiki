@@ -54,13 +54,11 @@ $ make all
 
 ### Running The Project
 
-The `make up` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services.
+The `make run` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data.
 
 ```
-$ make up
+$ make run
 ```
-
-Default configuration is set for the developer environment which should be valid for most systems. Use the `docker-compose.yaml` file to configure the services differently if necessary. 
 
 Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
 
@@ -78,14 +76,6 @@ The `make logs` command will tail the logs from the running Docker Compose envir
 
 ```
 $ make logs
-```
-
-### Seeding The Database
-
-To do anything, the database schema needs to be created and the database needs to be seeded with data.
-
-```
-$ make seed
 ```
 
 This requires that `make up` has been run already.
