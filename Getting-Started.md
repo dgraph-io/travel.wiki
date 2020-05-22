@@ -52,7 +52,7 @@ $ cd $HOME/code/travel
 $ make all
 ```
 
-### Running the project
+### Running The Project
 
 Navigate to the root of the project and use the `makefile` to run all of the services.
 
@@ -67,31 +67,35 @@ Default configuration is set for the developer environment which should be valid
 
 Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
 
-### Stopping the project
+### Stopping The Project
 
-You can hit <ctrl>C in the terminal window running `make up`. Once that shutdown sequence is complete, it is important to run the `make down` command.
+The `make down` command will shutdown the running Docker Compose environment.
 
 ```
-$ <ctrl>C
 $ make down
 ```
 
-Running `make down` will properly stop and terminate the Docker Compose session.
+### Seeing The Logs
+
+The `make logs` command will tail the logs from the running Docker Compose environment.
+
+```
+$ make logs
+```
 
 ### Seeding The Database
 
-To do anything the database needs to be defined and seeded with data.
+To do anything, the database schema needs to be created and the database needs to be seeded with data.
 
 ```
-$ cd $HOME/code/travel
 $ make seed
 ```
 
-This requires that `make up` has been run already in a different termal window.
+This requires that `make up` has been run already.
 
 ### Running The UI
 
-A basic browser based UI exists. This requires that `make up` and `make seed` has been run already in a different termal windows.
+A basic browser based UI exists. This requires that `make up` and `make seed` has been run already.
 
 To run the website use `http://localhost`
-![](https://github.com/dgraph-io/travel/blob/master/ui.jpeg)
+![](https://github.com/dgraph-io/travel/blob/master/ui.jpeg?v2)
