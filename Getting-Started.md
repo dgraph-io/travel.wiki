@@ -85,4 +85,4 @@ This requires that `make up` has been run already.
 A basic browser based UI exists. This requires that `make up` and `make seed` has been run already.
 
 To run the website use `http://localhost`
-![](https://github.com/dgraph-io/travel/blob/master/ui.png?v2)
+![](https://github.com/dgraph-io/travel/blob/master/ui.png?v3)
