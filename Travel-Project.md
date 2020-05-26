@@ -1,5 +1,5 @@
 * [Home](https://github.com/dgraph-io/travel/wiki/Home)
 * [Getting Started](https://github.com/dgraph-io/travel/wiki/getting-started)
-	* [Running With Docker Compose](https://github.com/dgraph-io/travel/wiki/docker-compose)
+	* [Running With Docker Compose](https://github.com/dgraph-io/travel/wiki/Running-with-Docker-Compose)
 	* [Running Locally](https://github.com/dgraph-io/travel/wiki/Running-Locally)
-* [Go Modules](https://github.com/dgraph-io/travel/wiki/go-modules)
+* [Go Modules](https://github.com/dgraph-io/travel/wiki/Go-Modules)
