@@ -2,11 +2,7 @@
 
 This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. Docker is required to run this software on your local machine.
 
-You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key). Once you have this key, you can configure it by exporting the key using this environmental variable.
-
-```
-$ export UI_API_KEYS_MAPS_KEY=<KEY HERE>
-```
+You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key).
 
 The code also uses the OpenWeather API. A key is provided that gives the project free but limited access. If you would like to generate your own key, that information can be found [here](https://openweathermap.org/api).
 
@@ -61,6 +57,32 @@ $ make all
 ```
 
 ### Running The Project
+
+You will need to enter your keys in the docker compose file for the browser based UI to work.
+
+```
+ # This is the core service API.
+  travel-ui:
+    container_name: travel-ui
+    networks:
+      - shared-network
+    image: travel-ui-amd64:1.0
+    ports:
+      - 80:80 # API
+      - 4080:4080 # DEBUG API
+    init: true
+    depends_on:
+      - dgraph
+    environment:
+      - UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>   <---- LOOK HERE
+      - UI_DGRAPH_API_HOST_INSIDE=dgraph:8080
+```
+
+You will also want to export the key to an environment variable so the database can be seeded.
+
+```
+export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+```
 
 The `make run` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data.
 
