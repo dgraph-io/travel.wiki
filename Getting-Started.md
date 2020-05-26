@@ -58,7 +58,7 @@ $ make all
 
 ### Running The Project
 
-You will need to enter your keys in the docker compose file for the browser based UI to work.
+You will need to enter your key in the docker compose file for the browser based UI to work.
 
 ```
  # This is the core service API.
