@@ -2,6 +2,14 @@
 
 This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. Docker is required to run this software on your local machine.
 
+You will need to get a Google Key for both the Places API and the Maps Javascript API. Once you have this key, you can configure it by exporting the key using this environmental variable.
+
+```
+$ export UI_API_KEYS_MAPS_KEY=<KEY HERE>
+```
+
+Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key)
+
 ## Downloading The Project
 
 You can use the traditional `go get` command to clone this project into your configured [GOPATH](https://www.ardanlabs.com/blog/2016/05/installing-go-and-your-workspace.html). For this to work, Go Modules needs to be turned off.
