@@ -8,7 +8,7 @@ You will need to get a Google Key for both the Places API and the Maps Javascrip
 $ export UI_API_KEYS_MAPS_KEY=<KEY HERE>
 ```
 
-Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key)
+Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key).
 
 ## Downloading The Project
 
