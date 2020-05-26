@@ -10,6 +10,8 @@ $ export UI_API_KEYS_MAPS_KEY=<KEY HERE>
 
 Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key).
 
+The code also uses the OpenWeather API. A key is provided that gives the project free but limited access. If you would like to generate your own key, that information can be found [here](https://openweathermap.org/api).
+
 ## Downloading The Project
 
 You can use the traditional `go get` command to clone this project into your configured [GOPATH](https://www.ardanlabs.com/blog/2016/05/installing-go-and-your-workspace.html). For this to work, Go Modules needs to be turned off.
