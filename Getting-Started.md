@@ -2,7 +2,7 @@
 
 This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. Docker is required to run this software on your local machine.
 
-You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on getting a key can be found [here](https://developers.google.com/maps/documentation/embed/get-api-key).
+You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on generating a key can be found [here](https://github.com/dgraph-io/travel/wiki/create-google-map-keys).
 
 The code also uses the OpenWeather API. A key is provided that gives the project free but limited access. If you would like to generate your own key, that information can be found [here](https://openweathermap.org/api).
 
