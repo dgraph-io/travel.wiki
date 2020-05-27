@@ -1,5 +1,6 @@
 * [Home](https://github.com/dgraph-io/travel/wiki/home)
 * [Getting Started](https://github.com/dgraph-io/travel/wiki/getting-started)
+	* [Create Google Map Keys](https://github.com/dgraph-io/travel/wiki/create-google-map-keys)
 	* [Running With Docker Compose](https://github.com/dgraph-io/travel/wiki/running-with-docker-compose)
 	* [Running Locally](https://github.com/dgraph-io/travel/wiki/running-locally)
 * [Go Modules](https://github.com/dgraph-io/travel/wiki/go-modules)
