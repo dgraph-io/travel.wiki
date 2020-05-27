@@ -68,7 +68,7 @@ $ make logs
 
 A basic browser based UI exists and is started by the `make run` command. To manually run the website use the `make ui` command.
 
-![](https://github.com/dgraph-io/travel/blob/master/ui.png?v3)
+![](https://github.com/dgraph-io/travel/blob/master/ui.png?v4)
 
 ### Having Problems
 
