@@ -41,4 +41,6 @@ $ cd $HOME/code/travel
 $ make test
 ```
 
-You will need to wait for Docker to pull 3rd party images and then the tests should begin. If the tests fail, contact Bill Kennedy at bill@ardanlabs.com
+### Having Problems
+
+Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
