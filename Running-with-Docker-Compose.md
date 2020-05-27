@@ -1,19 +1,22 @@
-## Building And Running
+## Makefile
 
-A `makefile` has also been provide to allow building, running and testing the software easier.
-
-### Building The Project
-
-Navigate to the root of the project and use the `makefile` to build all of the services.
+A `makefile` has also been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
 
 ```
 $ cd $HOME/code/travel
+```
+
+### Building The Images
+
+This command will build the `travel-api` and `travel-ui` images.
+
+```
 $ make all
 ```
 
 ### Running The Project
 
-You will need to enter your key in the docker compose file for the browser based UI to work.
+You will need to enter your Google Maps Key in the docker compose file for the browser based UI to work.
 
 ```
  # This is the core service API.
@@ -45,8 +48,6 @@ The `make run` command will leverage Docker Compose to run all the services, inc
 $ make run
 ```
 
-Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
-
 ### Stopping The Project
 
 The `make down` command will shutdown the running Docker Compose environment.
@@ -63,10 +64,12 @@ The `make logs` command will tail the logs from the running Docker Compose envir
 $ make logs
 ```
 
-This requires that `make up` has been run already.
-
 ### Running The UI
 
 A basic browser based UI exists and is started by the `make run` command. To manually run the website use the `make ui` command.
 
 ![](https://github.com/dgraph-io/travel/blob/master/ui.png?v3)
+
+### Having Problems
+
+Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
