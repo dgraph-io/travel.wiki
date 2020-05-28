@@ -47,7 +47,27 @@ There is a git pre-commit hook to catch commits for files that contain the Googl
 
 ```
 $ cd $HOME/code/travel
-make install-hook
+$ make install-hook
+```
+
+## Keys File
+
+The project is configured for a `.keys` file to exist at the root of the project. This file will be ignored by git. To create the initial file run this script in the terminal at the root of the project.
+
+```
+$ cd $HOME/code/travel
+$cat <<'EOF'>> .keys
+#!/bin/sh
+export DATA_API_KEYS_MAPS_KEY=ENTER_KEY_HERE
+export UI_API_KEYS_MAPS_KEY=ENTER_KEY_HERE
+EOF
+```
+
+One the file is created you can update your keys and then use the `make source-keys` command when you need them in your environment.
+
+```
+$ cd $HOME/code/travel
+$ make source-keys
 ```
 
 ### Having Problems
