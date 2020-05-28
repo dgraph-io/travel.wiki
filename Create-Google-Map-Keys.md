@@ -6,7 +6,7 @@ Before the software can be run, you will need to create a Google Map Key for the
 
 The first step is to enter into the [Console](https://cloud.google.com/console/google/maps-apis/overview) which will require you to log into Google with an account. If you don't have an account there is an option to create one.
 
-Once you login your Google account, you will be brought to the Google Cloud Platform page for Google Maps.
+Once you login to your Google account, you will be brought to the Google Cloud Platform page for Google Maps.
 
 **Figure 1**  
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/gcp-figure1.png)
