@@ -20,7 +20,7 @@ Look to the left sidebar and find the `APIs` option and select that.
 **Figure 2**  
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/gcp-figure2.png)
 
-Figure 2 shows how I have the `Places API` and `Maps JavaScript API` enabled. To make this happen, locate the `Places API` in the list below and select it. From there you will be sent to a page asking you to enable the api. Select the big `Enable` button. Hitting the button will send you to the `Metrics` page. Go back to the sidebar and select `APIs` again. Repeat the process for the `Maps JavaScript API`.
+Figure 2 shows how I have the `Places API` and `Maps JavaScript API` enabled. To make this happen, locate the `Places API` in the list below and select it. From there you will be sent to a page asking you to enable the API. Select the big `Enable` button. Hitting the button will send you to the `Metrics` page. Go back to the sidebar and select `APIs` again. Repeat the process for the `Maps JavaScript API`.
 
 ## Credentials
 
