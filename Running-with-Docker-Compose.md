@@ -36,10 +36,14 @@ travel-ui:
     - UI_DGRAPH_API_HOST_INSIDE=dgraph:8080
 ```
 
-You will also want to export the key to an environment variable so the database can be seeded.
+You will also want to export the Google Map key to your terminal session so when the `travel-data` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
 
 ```
 export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+
+or
+
+source .keys
 ```
 
 The `make run` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data.
