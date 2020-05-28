@@ -63,7 +63,7 @@ export UI_API_KEYS_MAPS_KEY=ENTER_KEY_HERE
 EOF
 ```
 
-One the file is created you can update your keys and then use the `make source-keys` command when you need them in your environment.
+Once the file is created you can update your keys and then use the `make source-keys` command when you need them in your environment.
 
 ```
 $ cd $HOME/code/travel
