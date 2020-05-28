@@ -41,6 +41,15 @@ $ cd $HOME/code/travel
 $ make test
 ```
 
+## Pre-Commit Hooks
+
+There is a git pre-commit hook to catch commits for files that contain the Google Map Key. To install the hook, use the `make install-hook` command.
+
+```
+$ cd $HOME/code/travel
+make install-hook
+```
+
 ### Having Problems
 
 Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
