@@ -8,7 +8,7 @@ $ cd $HOME/code/travel
 
 ### Running The Database and Seeding Data
 
-You will need to export the [Google Maps Key](https://github.com/dgraph-io/travel/wiki/create-google-map-keys) to environment variables for the UI and Data tooling to work. If you created the `.keys` file as described in getting started, then remember to run `source .keys` to begin.
+You will need to export the [Google Maps Key](https://github.com/dgraph-io/travel/wiki/create-google-map-keys) to environment variables for the UI and Data tooling to work. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
 
 ```
 export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
