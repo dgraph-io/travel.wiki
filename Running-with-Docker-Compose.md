@@ -19,21 +19,21 @@ $ make all
 You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/create-google-map-keys) in the docker compose file for the browser based UI to work.
 
 ```
- # This is the core service API.
-  travel-ui:
-    container_name: travel-ui
-    networks:
-      - shared-network
-    image: travel-ui-amd64:1.0
-    ports:
-      - 80:80 # API
-      - 4080:4080 # DEBUG API
-    init: true
-    depends_on:
-      - dgraph
-    environment:
-      - UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>   <---- LOOK HERE
-      - UI_DGRAPH_API_HOST_INSIDE=dgraph:8080
+# This is the core service API.
+travel-ui:
+  container_name: travel-ui
+  networks:
+    - shared-network
+  image: travel-ui-amd64:1.0
+  ports:
+    - 80:80 # API
+    - 4080:4080 # DEBUG API
+  init: true
+  depends_on:
+    - dgraph
+  environment:
+    - UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>   <---- LOOK HERE
+    - UI_DGRAPH_API_HOST_INSIDE=dgraph:8080
 ```
 
 You will also want to export the key to an environment variable so the database can be seeded.
