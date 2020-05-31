@@ -42,7 +42,7 @@ $ source .keys
 
 ## Commands
 
-### make all
+### `make all`
 
 This command will build the `travel-api` and `travel-ui` images.
 
@@ -50,9 +50,9 @@ This command will build the `travel-api` and `travel-ui` images.
 $ make all
 ```
 
-### make run-compose
+### `make run-compose`
 
-The `make run-compose` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data then launch the browser based UI.
+This command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data then launch the browser based UI.
 
 ```
 $ make run-compose
@@ -70,9 +70,9 @@ go run cmd/travel-data/main.go
 python -m webbrowser "http://localhost"
 ```
 
-### make down-composet
+### `make down-compose`
 
-The `make down-compose` command will shutdown the running Docker Compose environment.
+This command will shutdown the running Docker Compose environment.
 
 ```
 $ make down-compose
@@ -80,9 +80,9 @@ $ make down-compose
 docker-compose down --remove-orphans
 ```
 
-### make logs-compose
+### `make logs-compose`
 
-The `make logs-compose` command will tail the logs from the running Docker Compose environment.
+This command will tail the logs from the running Docker Compose environment.
 
 ```
 $ make logs-compose
@@ -90,9 +90,9 @@ $ make logs-compose
 docker-compose logs -f
 ```
 
-### make browser-compose
+### `make browser-compose`
 
-The `make browser-compose` command will start the browser based UI on port 80.
+This command will start the browser based UI on port 80.
 
 ```
 $ make browser-compose
