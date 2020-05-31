@@ -58,7 +58,9 @@ https://kubernetes.io/docs/tasks/tools/install-kubectl/
 The `make up` command will start the cluster via Docker. It assigns the name `dgraph-travel-cluster` to the cluster and configures the cluster is run a single Node for simplicity. It also opens all ports for easy development access.
 
 ```
-$ kind create cluster --name dgraph-travel-cluster --config kind-config.yaml
+$ make up
+
+kind create cluster --name dgraph-travel-cluster --config kind-config.yaml
 ```
 
 ### 04: make load
@@ -66,18 +68,22 @@ $ kind create cluster --name dgraph-travel-cluster --config kind-config.yaml
 The `make load` command loads the `travel-api` and `travel-ui` containers into the k8s environment. The Dgraph container doesn't need to be loaded since K8s can find them in the Docker registery.
 
 ```
-$ kind load docker-image travel-ui-amd64:1.0 --name dgraph-travel-cluster
-$ kind load docker-image travel-api-amd64:1.0 --name dgraph-travel-cluster
+$ make load
+
+kind load docker-image travel-ui-amd64:1.0 --name dgraph-travel-cluster
+kind load docker-image travel-api-amd64:1.0 --name dgraph-travel-cluster
 ```
 
 ### 05: make services
 
-The `make services` command deploys three PODS into the single node. One POD is for the Dgraph database, the second contains the `travel-ui` and the third is the `travel-ui` service.
+The `make services` command deploys three PODS into the single node. One POD is for the Dgraph database, the second POD contains the `travel-ui` and the third POD is the `travel-ui` service.
 
 ```
-$ kubectl create -f deploy-dgraph.yaml
-$ kubectl create -f deploy-travel-ui.yaml
-$ kubectl create -f deploy-travel-api.yaml
+$ make services
+
+kubectl create -f deploy-dgraph.yaml
+kubectl create -f deploy-travel-ui.yaml
+kubectl create -f deploy-travel-api.yaml
 ```
 
 ### 06: Logs
@@ -107,15 +113,12 @@ You will need to export the Google Map key to your terminal session so when the 
 
 ```
 $ export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+$ make seed
+```
 
 or
-
-$ source .keys
 ```
-
-With the key set you can use the `make seed` command to seed the database with data.
-
-```
+$ source ../.keys
 $ make seed
 ```
 
@@ -124,7 +127,9 @@ $ make seed
 The `make browser` command will launch the browser based UI.
 
 ```
-http://localhost/
+$ make browser
+
+python -m webbrowser "http://localhost"
 ```
 
 ### 09: make down
@@ -132,13 +137,21 @@ http://localhost/
 The `make down` command will delete the KIND cluster and everything inside of it.
 
 ```
-$ kind delete cluster --name dgraph-travel-cluster
+$ make down
+
+kind delete cluster --name dgraph-travel-cluster
 ```
 
 ### 10: make run
 
-You can get the entire system up and running quickly by using the `make run` command.
+The `make run` command wil get the entire system up and running quickly in one command.
 
 ```
-run: up load services seed browser
+$ make run
+
+make up
+make load
+make services
+make seed
+make browser
 ```
