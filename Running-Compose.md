@@ -90,7 +90,7 @@ docker-compose logs -f
 
 ## make browser-compose
 
-The `make browser-compose` will start the browser based UI on port 80.
+The `make browser-compose` command will start the browser based UI on port 80.
 
 ```
 $ make browser-compose
