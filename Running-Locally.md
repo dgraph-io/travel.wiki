@@ -23,9 +23,9 @@ source .keys
 
 ## Commands
 
-### make run-local
+### `make run-local`
 
-The `make run-local` command will leverage Docker to run the database. Once the database is started, the command will attempt to seed the database with data. Then it will open a tab in the browser for the UI and start the UI browser application.
+This command will leverage Docker to run the database. Once the database is started, the command will attempt to seed the database with data. Then it will open a tab in the browser for the UI and start the UI browser application.
 
 ```
 $ make run-local
@@ -46,9 +46,9 @@ cd cmd/travel-ui
 go run main.go --web-ui-host=0.0.0.0:81
 ```
 
-### make down-local
+### `make down-local`
 
-The `make down-local` command will shutdown the database and any other containers that are running.
+This command will shutdown the database and any other containers that are running.
 
 ```
 $ make down-local
@@ -57,9 +57,9 @@ docker stop $(shell docker ps -aq)
 docker rm $(shell docker ps -aq)
 ```
 
-### make logs-local
+### `make logs-local`
 
-The `make logs-local` command will tail the logs from the running Docker Compose environment.
+This command will tail the logs from the running Docker Compose environment.
 
 ```
 $ make logs
@@ -67,9 +67,9 @@ $ make logs
 docker logs -f
 ```
 
-### make ui-local
+### `make ui-local`
 
-The `make ui-local` command will start the browser based UI service.
+This command will start the browser based UI service.
 
 ```
 $ make ui-local
@@ -78,9 +78,9 @@ cd cmd/travel-ui
 go run main.go --web-ui-host=0.0.0.0:81
 ```
 
-### make browser-local
+### `make browser-local`
 
-The `make browser-local` command will start the browser based UI on port 81. 
+This command will start the browser based UI on port 81. 
 
 ```
 $ make browser-local
@@ -89,7 +89,3 @@ python -m webbrowser "http://localhost:81"
 ```
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
-
-## Having Problems
-
-Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
