@@ -1,6 +1,8 @@
 ## Requirements
 
-This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. Docker is required to run this software on your local machine.
+This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. [Docker](https://docs.docker.com/get-docker/) is required to run this software on your local machine.
+
+This project uses [Staticcheck](https://staticcheck.io/docs) as the linter for code correctness and Go idioms. Running tests will require the use of Staticcheck.
 
 You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on generating a key can be found [here](https://github.com/dgraph-io/travel/wiki/create-google-map-keys).
 
