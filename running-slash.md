@@ -1,6 +1,6 @@
 ## Requirements
 
-This project has been written to use Dgraph's new cloud based environment called [Slash](https://dgraph.io/slash-graphql). In order to use Slash, you will need to signup for the early access program and be given credits. Please request an invite [here](https://slash.dgraph.io/invite.html?id=0x27ef) and the project will provide access with 5000 credits.
+This project has been written to use Dgraph's new cloud based environment called [Slash](https://dgraph.io/slash-graphql). In order to use Slash, you will need to signup for the early access program and be given credits. Please request an invite using the [project's invite form](https://slash.dgraph.io/invite.html?id=0x27ef) and the project will provide you access with 5000 credits.
 
 ## Environment Changes
 
