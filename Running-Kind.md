@@ -164,5 +164,5 @@ kubectl create -f deploy-dgraph.yaml
 kubectl create -f deploy-travel-ui.yaml
 kubectl create -f deploy-travel-api.yaml
 go run ../cmd/travel-data/main.go
-python -m webbrowser "http://localhost:81"
+python -m webbrowser "http://localhost"
 ```
