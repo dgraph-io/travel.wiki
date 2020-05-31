@@ -16,7 +16,7 @@ $ make all
 
 ### Running The Project
 
-You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/create-google-map-keys) in the docker compose file for the browser based UI to work.
+You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the docker compose file for the browser based UI to work.
 
 ```
 # This is the core service API.
