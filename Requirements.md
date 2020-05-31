@@ -32,14 +32,6 @@ $ git clone https://github.com/dgraph-io/travel
 $ cd travel
 ```
 
-## Installing Docker
-
-Once the project is cloned, it is important to validate the installation. This project requires the use of Docker since images are created and run in a Docker-Compose environment.
-
-[Installing Docker](https://docs.docker.com/install/)
-
-If you are having problems installing docker reach out or jump on [Gopher Slack](http://invite.slack.golangbridge.org/) for help.
-
 ## Running Tests
 
 With Docker installed, navigate to the root of the project and run the test suite.
