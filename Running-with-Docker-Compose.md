@@ -46,31 +46,31 @@ or
 source .keys
 ```
 
-The `make run` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data.
+The `make run-compose` command will leverage Docker Compose to run all the services, including the 3rd party services. The first time you run this command, Docker will download the required images for the 3rd party services. The command will also create a schema in the database and seed the database with test data.
 
 ```
-$ make run
+$ make run-compose
 ```
 
 ### Stopping The Project
 
-The `make down` command will shutdown the running Docker Compose environment.
+The `make down-compose` command will shutdown the running Docker Compose environment.
 
 ```
-$ make down
+$ make down-compose
 ```
 
 ### Seeing The Logs
 
-The `make logs` command will tail the logs from the running Docker Compose environment.
+The `make logs-compose` command will tail the logs from the running Docker Compose environment.
 
 ```
-$ make logs
+$ make logs-compose
 ```
 
 ### Running The UI
 
-A basic browser based UI exists and is started by the `make run` command. To manually run the website use the `make ui` command.
+A basic browser based UI exists and is started by the `make run-compose` command. To manually run the website use the `make ui-compose` command.
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
 
