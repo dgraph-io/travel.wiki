@@ -1,4 +1,12 @@
-## Requirements
+## Makefile
+
+A `makefile` has been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
+
+```
+$ cd $HOME/code/travel
+```
+
+## Configuration
 
 You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the docker compose file for the browser based UI to work.
 
@@ -30,14 +38,6 @@ or
 
 ```
 $ source .keys
-```
-
-## Makefile
-
-A `makefile` has been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
-
-```
-$ cd $HOME/code/travel
 ```
 
 ## make all
