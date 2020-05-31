@@ -37,19 +37,21 @@ or
 $ source .keys
 ```
 
-## Steps
+## Commands
 
-### 01: make all
+Run these commands in the order they are presented.
 
-The `make all` command builds all the containers for use in the K8s cluster.
+### `make all`
+
+This command builds all the containers for use in the K8s cluster.
 
 ```
 $ make all
 ```
 
-### 02: make up
+### `make up`
 
-The `make up` command will start the cluster via Docker. It assigns the name `dgraph-travel-cluster` to the cluster and configures the cluster is run a single Node for simplicity. It also opens all ports for easy development access.
+This command will start the cluster via Docker. It assigns the name `dgraph-travel-cluster` to the cluster and configures the cluster is run a single Node for simplicity. It also opens all ports for easy development access.
 
 ```
 $ make up
@@ -57,9 +59,9 @@ $ make up
 kind create cluster --name dgraph-travel-cluster --config kind-config.yaml
 ```
 
-### 03: make load
+### `make load`
 
-The `make load` command loads the `travel-api` and `travel-ui` containers into the k8s environment. The Dgraph container doesn't need to be loaded since K8s can find them in the Docker registery.
+This command loads the `travel-api` and `travel-ui` containers into the k8s environment. The Dgraph container doesn't need to be loaded since K8s can find them in the Docker registery.
 
 ```
 $ make load
@@ -68,9 +70,9 @@ kind load docker-image travel-ui-amd64:1.0 --name dgraph-travel-cluster
 kind load docker-image travel-api-amd64:1.0 --name dgraph-travel-cluster
 ```
 
-### 04: make services
+### `make services`
 
-The `make services` command deploys three PODS into the single node. One POD is for the Dgraph database, the second POD contains the `travel-ui` and the third POD is the `travel-ui` service.
+This command deploys three PODS into the single node. One POD is for the Dgraph database, the second POD contains the `travel-ui` and the third POD is the `travel-ui` service.
 
 ```
 $ make services
@@ -80,7 +82,7 @@ kubectl create -f deploy-travel-ui.yaml
 kubectl create -f deploy-travel-api.yaml
 ```
 
-### 05: Logs
+### Logs
 
 If you want to see the logs from the `travel-api` or `travel-ui` you need to get information about the pods. You will need to use the `kubectl` command to see the pod names.
 
@@ -99,9 +101,9 @@ With the pod name, you can run this command to see the logs.
 $ kubectl logs -f travel-ui-855ccbf98f-wx2lh
 ```
 
-### 06: make seed
+### `make seed`
 
-The `make seed` command will seed the database just like when working in your local development environment.
+This command will seed the database just like when working in your local development environment.
 
 You will need to export the Google Map key to your terminal session so when the `travel-data` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
 
@@ -120,9 +122,9 @@ $ make seed
 go run ../cmd/travel-data/main.go
 ```
 
-### 07: make browser
+### `make browser`
 
-The `make browser` command will launch the browser based UI.
+This command will launch the browser based UI on port 80.
 
 ```
 $ make browser
@@ -130,9 +132,9 @@ $ make browser
 python -m webbrowser "http://localhost"
 ```
 
-### 08: make down
+### `make down`
 
-The `make down` command will delete the KIND cluster and everything inside of it.
+This command will delete the KIND cluster and everything inside of it.
 
 ```
 $ make down
@@ -140,9 +142,9 @@ $ make down
 kind delete cluster --name dgraph-travel-cluster
 ```
 
-### 09: make run
+### `make run`
 
-The `make run` command wil get the entire system up and running quickly in one command.
+This command wil get the entire system up and running quickly in one command.
 
 ```
 $ make run
