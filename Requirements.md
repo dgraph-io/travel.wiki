@@ -1,3 +1,7 @@
+## Required Software and Keys
+
+The follows items are required to build and run the services associated with the project.
+
 ### Docker
 This project uses Docker and it's required to run this software on your local machine. Information on installing Docker can be found [here](https://docs.docker.com/install/).
 
