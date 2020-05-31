@@ -101,7 +101,3 @@ python -m webbrowser "http://localhost"
 ```
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
-
-## Having Problems
-
-Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
