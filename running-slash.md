@@ -1,12 +1,10 @@
 ## Requirements
 
-This project has been written to use Dgraph's new cloud based environment called [Slash](http://slash.dgraph.io/). In order to use Slash, a minimal configuration change is required for your [local](https://github.com/dgraph-io/travel/wiki/running-locally) run environment.
-
-First you will need to signup for the early access program and be given credits. Please reach out to Bill Kennedy at bill@ardanlabs.com for access.
+This project has been written to use Dgraph's new cloud based environment called [Slash](http://slash.dgraph.io/). In order to use Slash, you will need to signup for the early access program and be given credits. Please reach out to Bill Kennedy at bill@ardanlabs.com for access.
 
 ## Environment Changes
 
-I personally add a `.slash` file to the root of the project. The `.gitignore` file is configured to ignore this file. Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured to these environment variables.
+Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured to these environment variables.
 
 ```
 #!/bin/sh
@@ -19,7 +17,7 @@ export DATA_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
 export DATA_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
 ```
 
-With the existence of this file, you can source these values into your terminal.
+I personally add a `.slash` file to the root of the project to hold and export this information. The `.gitignore` file is configured to ignore this file. With the existence of this file, you can `source` these values into your terminal.
 
 ```
 $ source .slash
