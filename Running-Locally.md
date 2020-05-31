@@ -6,18 +6,22 @@ A `makefile` has also been provide to allow for the building, running, and testi
 $ cd $HOME/code/travel
 ```
 
-### Running The Database and Seeding Data
+## Configuration
 
 You will need to export the [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) to environment variables for the UI and Data tooling to work. If you created the `.keys` file as described in getting started, then remember to `source` that file to begin.
 
 ```
 export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 export UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+```
 
 or
 
+```
 source .keys
 ```
+
+## make run-local
 
 The `make run-local` command will leverage Docker to run the database. Once the database is started, the command will attempt to seed the database with data. Then it will open a tab in the browser for the UI and start the UI browser application.
 
@@ -25,25 +29,62 @@ The `make run-local` command will leverage Docker to run the database. Once the 
 $ make run-local
 ```
 
-### Stopping The Project
+That is equivalent to running.
+
+```
+$ make up-local
+$ make seed
+$ make browser-local
+$ make ui-local
+
+docker run -it -d -p 8080:8080 dgraph/standalone:v20.03.1
+go run cmd/travel-data/main.go
+python -m webbrowser "http://localhost:81"
+cd cmd/travel-ui
+go run main.go --web-ui-host=0.0.0.0:81
+```
+
+### make down-local
 
 The `make down-local` command will shutdown the database and any other containers that are running.
 
 ```
 $ make down-local
+
+docker stop $(shell docker ps -aq)
+docker rm $(shell docker ps -aq)
 ```
 
-### Seeing The Logs
+### make logs-local
 
-The `make logs` command will tail the logs from the running Docker Compose environment.
+The `make logs-local` command will tail the logs from the running Docker Compose environment.
 
 ```
 $ make logs
+
+docker logs -f
 ```
 
-### Running The UI
+### make ui-local
 
-A basic browser based UI exists and is started by the `make run-local` command. To manually run the website use the `make ui-local` command.
+The `make ui-local` command will start the browser based UI service.
+
+```
+$ make ui-local
+
+cd cmd/travel-ui
+go run main.go --web-ui-host=0.0.0.0:81
+```
+
+### make browser-local
+
+The `make browser-local` command will start the browser based UI on port 81. 
+
+```
+$ make browser-local
+
+python -m webbrowser "http://localhost:81"
+```
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
 
