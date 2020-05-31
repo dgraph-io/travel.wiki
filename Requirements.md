@@ -1,11 +1,15 @@
-## Requirements
+This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database.
 
-This project contains a data gathering app (Travel-Data), web service (Travel-Api) and a UI (Travel-App) and uses Dgraph as the database. [Docker](https://docs.docker.com/get-docker/) is required to run this software on your local machine.
+### Docker
+This project uses Docker and it's required to run this software on your local machine. Information on installing Docker can be found [here](https://docs.docker.com/install/).
 
-This project uses [Staticcheck](https://staticcheck.io/docs) as the linter for code correctness and Go idioms. Running tests will require the use of Staticcheck.
+### Staticcheck
+This project uses Staticcheck as the linter for code correctness and Go idioms. Running tests will require the use of Staticcheck. Information on installing Staticcheck can be found [here](https://staticcheck.io/docs).
 
+### Google Map Key
 You will need to get a Google Key for both the Places API and the Maps Javascript API. Information on generating a key can be found [here](https://github.com/dgraph-io/travel/wiki/create-google-map-keys).
 
+### OpenWeather Key
 The code also uses the OpenWeather API. A key is provided that gives the project free but limited access. If you would like to generate your own key, that information can be found [here](https://openweathermap.org/api).
 
 ## Downloading The Project
