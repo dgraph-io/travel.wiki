@@ -82,7 +82,7 @@ kubectl create -f deploy-travel-ui.yaml
 kubectl create -f deploy-travel-api.yaml
 ```
 
-### Logs
+### `kubectl logs -f <POD_NAME>`
 
 If you want to see the logs from the `travel-api` or `travel-ui` you need to get information about the pods. You will need to use the `kubectl` command to see the pod names.
 
