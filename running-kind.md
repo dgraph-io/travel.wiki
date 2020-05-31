@@ -4,7 +4,7 @@ This project has been configured to run in a Kubernetes (k8s) environment. A dec
 
 To install KIND follow these [instructions](https://kind.sigs.k8s.io/docs/user/quick-start/).
 
-To install the K8s kubectl client follow these [instructions](https://kubernetes.io/docs/tasks/tools/install-kubectl/)
+To install the K8s kubectl client follow these [instructions](https://kubernetes.io/docs/tasks/tools/install-kubectl/).
 
 ## Makefile
 
