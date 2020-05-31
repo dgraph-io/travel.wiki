@@ -44,7 +44,7 @@ cd cmd/travel-ui
 go run main.go --web-ui-host=0.0.0.0:81
 ```
 
-### make down-local
+## make down-local
 
 The `make down-local` command will shutdown the database and any other containers that are running.
 
@@ -55,7 +55,7 @@ docker stop $(shell docker ps -aq)
 docker rm $(shell docker ps -aq)
 ```
 
-### make logs-local
+## make logs-local
 
 The `make logs-local` command will tail the logs from the running Docker Compose environment.
 
@@ -65,7 +65,7 @@ $ make logs
 docker logs -f
 ```
 
-### make ui-local
+## make ui-local
 
 The `make ui-local` command will start the browser based UI service.
 
@@ -76,7 +76,7 @@ cd cmd/travel-ui
 go run main.go --web-ui-host=0.0.0.0:81
 ```
 
-### make browser-local
+## make browser-local
 
 The `make browser-local` command will start the browser based UI on port 81. 
 
@@ -88,6 +88,6 @@ python -m webbrowser "http://localhost:81"
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
 
-### Having Problems
+## Having Problems
 
 Contact Bill Kennedy at bill@ardanlabs.com if you are having issues getting the project running.
