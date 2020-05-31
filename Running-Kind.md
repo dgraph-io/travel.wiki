@@ -146,10 +146,23 @@ The `make run` command wil get the entire system up and running quickly in one c
 
 ```
 $ make run
+```
 
-make up
-make load
-make services
-make seed
-make browser
+That is equivalent to running.
+
+```
+$ make up
+$ make load
+$ make services
+$ make seed
+$ make browser
+
+kind create cluster --name dgraph-travel-cluster --config kind-config.yaml
+kind load docker-image travel-ui-amd64:1.0 --name dgraph-travel-cluster
+kind load docker-image travel-api-amd64:1.0 --name dgraph-travel-cluster
+kubectl create -f deploy-dgraph.yaml
+kubectl create -f deploy-travel-ui.yaml
+kubectl create -f deploy-travel-api.yaml
+go run ../cmd/travel-data/main.go
+python -m webbrowser "http://localhost:81"
 ```
