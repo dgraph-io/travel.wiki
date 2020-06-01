@@ -11,8 +11,7 @@ $ cd $HOME/code/travel
 You will need to export the [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) to environment variables for the UI and Data tooling to work. If you created the `.keys` file as described in getting started, then remember to `source` that file to begin.
 
 ```
-export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
-export UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 ```
 
 or
