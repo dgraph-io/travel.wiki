@@ -58,8 +58,7 @@ The project is configured for a `.keys` file to exist at the root of the project
 $ cd $HOME/code/travel
 $cat <<'EOF'>> .keys
 #!/bin/sh
-export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
-export UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 EOF
 ```
 
