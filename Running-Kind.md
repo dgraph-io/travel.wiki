@@ -23,14 +23,14 @@ containers:
 - name: travel-ui
   image: travel-ui-amd64:1.0
   env:
-  - name: UI_API_KEYS_MAPS_KEY
+  - name: TRAVEL_API_KEYS_MAPS_KEY
     value: <ENTER_KEY_HERE>        <--- LOOK HERE
 ```
 
 You will also want to export the Google Map key to your terminal session so when the `travel-data` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
 
 ```
-$ export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+$ export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 
 or
 
@@ -105,18 +105,7 @@ $ kubectl logs -f travel-ui-855ccbf98f-wx2lh
 
 This command will seed the database just like when working in your local development environment.
 
-You will need to export the Google Map key to your terminal session so when the `travel-data` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
-
 ```
-$ export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
-$ make seed
-
-go run ../cmd/travel-data/main.go
-```
-
-or
-```
-$ source ../.keys
 $ make seed
 
 go run ../cmd/travel-data/main.go
