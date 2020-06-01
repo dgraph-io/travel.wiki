@@ -8,13 +8,10 @@ Once you login into your Slash environment, you will create a deployment and the
 
 ```
 #!/bin/sh
-export UI_DGRAPH_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
-export UI_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
-export UI_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
-export UI_DGRAPH_BROWSER_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
-export DATA_DGRAPH_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
-export DATA_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
-export DATA_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
+export TRAVEL_DGRAPH_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
+export TRAVEL_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
+export TRAVEL_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
+export TRAVEL_DGRAPH_BROWSER_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
 ```
 
 I personally add a `.slash` file to the root of the project to hold and export this information. The `.gitignore` file is configured to ignore this file. With the existence of this file, you can `source` these values into your terminal.
@@ -36,8 +33,7 @@ $ cd $HOME/code/travel
 You will need to export the [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) to environment variables for the UI and Data tooling to work. If you created the `.keys` file as described in getting started, then remember to `source` that file to begin.
 
 ```
-export DATA_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
-export UI_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 ```
 
 or
@@ -95,5 +91,4 @@ python -m webbrowser "http://localhost:81"
 ```
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
-
 
