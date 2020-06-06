@@ -8,5 +8,5 @@
 	* [Locally](https://github.com/dgraph-io/travel/wiki/running-locally)
 	* [KIND](https://github.com/dgraph-io/travel/wiki/running-kind)
 	* [Slash](https://github.com/dgraph-io/travel/wiki/running-slash)
-* Authentication / Authorization
+* Security
 	* [Getting Started](https://github.com/dgraph-io/travel/wiki/auth-getting-started)
