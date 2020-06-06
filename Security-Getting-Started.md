@@ -68,5 +68,7 @@ RSASHA256(
 }
 ```
 
-## Create Private and Public Key file
+## Next Steps
+
+Navigate to the [Security Steps](https://github.com/dgraph-io/travel/wiki/security-steps) page to walk through the process of applying authentication and authorization to the project. 
 
