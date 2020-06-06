@@ -18,6 +18,9 @@ To generate your own set of private and public key PEM files, use the `keygen` c
 
 ```
 go run main.go keygen
+
+OUTPUT:
+private and public key files generated
 ```
 
 The result of running this command should be two new files in the current directory. Keep the `private.pem` file secure and out of reach to anyone who should not have it.
