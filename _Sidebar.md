@@ -10,3 +10,4 @@
 	* [Slash](https://github.com/dgraph-io/travel/wiki/running-slash)
 * Security
 	* [Getting Started](https://github.com/dgraph-io/travel/wiki/security-getting-started)
+	* [Steps](https://github.com/dgraph-io/travel/wiki/security-steps)
