@@ -9,4 +9,4 @@
 	* [KIND](https://github.com/dgraph-io/travel/wiki/running-kind)
 	* [Slash](https://github.com/dgraph-io/travel/wiki/running-slash)
 * Security
-	* [Getting Started](https://github.com/dgraph-io/travel/wiki/auth-getting-started)
+	* [Getting Started](https://github.com/dgraph-io/travel/wiki/security-getting-started)
