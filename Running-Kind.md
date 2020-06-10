@@ -34,7 +34,7 @@ $ export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 
 or
 
-$ source .keys
+$ source ../../.keys
 ```
 
 ## Commands
