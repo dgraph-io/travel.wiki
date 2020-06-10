@@ -20,6 +20,10 @@ or
 source .keys
 ```
 
+## Note
+
+The use of the `Send Email` functionality from inside the UI will not work in this configuation. The `Travel-Api` service is not started and there is no way for the database (running inside the container) to reach the service running outside of the container.
+
 ## Commands
 
 ### `make run-local`
