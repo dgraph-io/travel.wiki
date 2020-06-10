@@ -9,19 +9,21 @@ To begin with applying authenication and authorization to Dgraph, a user system 
 The [JWT](https://jwt.io/) are an open, industry standard RFC 7519 method for representing claims securely between two parties. This is a JWT token that was generated for a user using the `private.pem` file associated with the project.
 
 ```
-eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIsInR5cCI6IkpXVCJ9.
-eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNTExNDYsImlhdCI6MTU5MTgxNTE0NiwiaXNzIjoidHJhdmVsI
-HByb2plY3QiLCJzdWIiOiIweDMifQ.S3mQTRaMyurMurck9SqaVjJlH794aY-aZnGZEf_CEFvytl21EzVITVWGltrcfPh_t77
-3yWwjAx04-qZOFQuj5OIJ65rXoi3aVfDybXCbSOiXSw60n8knc1PBe-dYv90ayWTPRUMQ5No2jxZ5jBTxYfB20LmmHZ0PTWN5
-3LfzSNoMz1QCXscbugO_Hp4Cw4aeFl2dpYPDdNjOt1fj7DlOKA2II_puFbGSluHUEisKq4K5Dc9JwQmYmXESPQt2ep-tyPmbq
-lqEP-NouHaDYhKrTpIXuNAYphWjhY-7s4APHdspaFAkiBylICe5SqQY91MPk_4BQg6jsqIIkxxWGH6MCw
+eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIsIn
+R5cCI6IkpXVCJ9.eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNTExNDYsImlhdCI6MTU
+5MTgxNTE0NiwiaXNzIjoidHJhdmVsIHByb2plY3QiLCJzdWIiOiIweDMifQ.S3mQTRaMyurMurck9SqaVj
+JlH794aY-aZnGZEf_CEFvytl21EzVITVWGltrcfPh_t773yWwjAx04-qZOFQuj5OIJ65rXoi3aVfDybXCb
+SOiXSw60n8knc1PBe-dYv90ayWTPRUMQ5No2jxZ5jBTxYfB20LmmHZ0PTWN53LfzSNoMz1QCXscbugO_Hp
+4Cw4aeFl2dpYPDdNjOt1fj7DlOKA2II_puFbGSluHUEisKq4K5Dc9JwQmYmXESPQt2ep-tyPmbqlqEP-No
+uHaDYhKrTpIXuNAYphWjhY-7s4APHdspaFAkiBylICe5SqQY91MPk_4BQg6jsqIIkxxWGH6MCw
 ```
 
 If you copy that token into the [JWT debugger](https://jwt.io/) you will see it represents three pieces of information.
 
 **Header**
 ```
-eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIsInR5cCI6IkpXVCJ9.
+eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIsIn
+R5cCI6IkpXVCJ9.
 
 {
   "alg": "RS256",
@@ -35,7 +37,8 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIs
 
 **Payload**
 ```
-eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNTExNDYsImlhdCI6MTU5MTgxNTE0NiwiaXNzIjoidHJhdmVsI
+eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNTExNDYsImlhdCI6MTU5MTgxNTE0NiwiaXN
+zIjoidHJhdmVsI
 
 {
   "Auth": {
@@ -56,10 +59,11 @@ eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNTExNDYsImlhdCI6MTU5MTgxNTE0Niwi
 
 **Verifying Signature**
 ```
-HByb2plY3QiLCJzdWIiOiIweDMifQ.S3mQTRaMyurMurck9SqaVjJlH794aY-aZnGZEf_CEFvytl21EzVITVWGltrcfPh_t77
-3yWwjAx04-qZOFQuj5OIJ65rXoi3aVfDybXCbSOiXSw60n8knc1PBe-dYv90ayWTPRUMQ5No2jxZ5jBTxYfB20LmmHZ0PTWN5
-3LfzSNoMz1QCXscbugO_Hp4Cw4aeFl2dpYPDdNjOt1fj7DlOKA2II_puFbGSluHUEisKq4K5Dc9JwQmYmXESPQt2ep-tyPmbq
-lqEP-NouHaDYhKrTpIXuNAYphWjhY-7s4APHdspaFAkiBylICe5SqQY91MPk_4BQg6jsqIIkxxWGH6MCw
+HByb2plY3QiLCJzdWIiOiIweDMifQ.S3mQTRaMyurMurck9SqaVjJlH794aY-aZnGZEf_CEFvytl21EzVI
+TVWGltrcfPh_t773yWwjAx04-qZOFQuj5OIJ65rXoi3aVfDybXCbSOiXSw60n8knc1PBe-dYv90ayWTPRU
+MQ5No2jxZ5jBTxYfB20LmmHZ0PTWN53LfzSNoMz1QCXscbugO_Hp4Cw4aeFl2dpYPDdNjOt1fj7DlOKA2I
+I_puFbGSluHUEisKq4K5Dc9JwQmYmXESPQt2ep-tyPmbqlqEP-NouHaDYhKrTpIXuNAYphWjhY-7s4APHd
+spaFAkiBylICe5SqQY91MPk_4BQg6jsqIIkxxWGH6MCw
 
 RSASHA256(
   base64UrlEncode(header) + "." +
