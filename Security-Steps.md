@@ -36,7 +36,7 @@ type User @auth(
 # Dgraph.Authorization X-Travel-Auth Auth RS256 "{{.PublicKey}}"
 ```
 
-All CRUD operation taken against the `User` node require `ADMIN` privledges or the operations will fail. It's important that a JWT with the `ADMIN` role is provided on any GraphQL call touching the `User` node. Dgraph needs the public key compliment to the private key that is used to generate JWT's so Dgraph can decode and parse claims.
+All CRUD operation taken against a `User` node require `ADMIN` privledges or the operations will fail. It's important that a JWT with the `ADMIN` role is provided on any GraphQL call touching a `User` node. Dgraph needs the public key compliment to the private key that is used to generate JWT's so Dgraph can decode and parse claims.
 
 This is the public key currently in use and is a duplicate to what can be found in the `public.pem` file at the root of the project.
 
