@@ -10,11 +10,11 @@ The [JWT](https://jwt.io/) are an open, industry standard RFC 7519 method for re
 
 ```
 eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIsInR5cCI6IkpXVCJ9.
-eyJyb2xlcyI6WyJBRE1JTiJdLCJleHAiOjE2MjI5ODg3MzUsImlhdCI6MTU5MTQ1MjczNSwiaXNzIjoidHJhdmVsIHByb2pl
-Y3QiLCJzdWIiOiIweDE4In0.KubRyQMwh9l6ux0BOPLqJj8Ag7JBmj_CmII1ttdEnw7iQEfqWEQH1j39njFyFQvvYiBcob-h
-ptWlN4TXmkDF5mK2gJC0T7srmYYr4jf3YoriGkJcWzFLYHFL4usmKLryN65AMFy7xpu16YGrVxDqePh8v7OKyjycmd8eyUoD
-c0r_KlYBwHB5v6TX-eoSi6Xl4DsGVDxahY0Mjcctt1km9ebKqyA2_YnjJHU0QwvfJ69c8SY6tt6qG8nYIu0WcLJ3ZnUsp61E
-waH06UYw6NUXWXvbEUngwvcvKVmiKMw3I20QePddiBbitx5UtI0WntNU-S2KYCrp5bKaOqLDE5M86A
+eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNDI3MTQsImlhdCI6MTU5MTgwNjcxNCwiaXNzIjoidHJhdmVsI
+HByb2plY3QiLCJzdWIiOiIweDUifQ.dxZsiE9WSXBHB-WenJlSK6zqgXs7ykKpQM3BfrTd_WYvfjIo26FhlPxN-Fr_3dR5-U4
+aMAw61dTNxMMBNPbD4qs8-CnJ0xfSOl8Xa5Y3p-aKpYvTPL_rPZdjcfqTua2t_sOPmZ3d8_VWkKWmdK-42ab751tmXOCrM6kY
+XoS1_APQwXKfE_q5eBUlTfrIBR29vtrBfWnpN54wR4i-Uk6DalMOduUmUNuZnYGP9ocIU4Ao1RQ8TsZjo6iIsLGM3r86KYypB
+WsiRAZPMIZjoZAxqhjRBEOaqNUpq6X3vdhQcRYLgh_36_R1QPlhofAaNKrTMvcZNHkBrBsjOB5pwf6IMQ
 ```
 
 If you copy that token into the [JWT debugger](https://jwt.io/) you will see it represents three pieces of information.
@@ -35,17 +35,16 @@ eyJhbGciOiJSUzI1NiIsImtpZCI6IjU0YmIyMTY1LTcxZTEtNDFhNi1hZjNlLTdkYTRhMGUxZTJjMSIs
 
 **Payload**
 ```
-eyJyb2xlcyI6WyJBRE1JTiJdLCJleHAiOjE2MjI5ODg3MzUsImlhdCI6MTU5MTQ1MjczNSwiaXNzIjoidHJhdmVsIHByb2pl
-Y3QiLCJzdWIiOiIweDE4In0.
+eyJBdXRoIjp7IlJPTEUiOiJBRE1JTiJ9LCJleHAiOjE2MjMzNDI3MTQsImlhdCI6MTU5MTgwNjcxNCwiaXNzIjoidHJhdmVsI
 
 {
-  "roles": [
-    "ADMIN"
-  ],
-  "exp": 1622988735,
-  "iat": 1591452735,
+  "Auth": {
+    "ROLE": "ADMIN"
+  },
+  "exp": 1623342714,
+  "iat": 1591806714,
   "iss": "travel project",
-  "sub": "0x18"
+  "sub": "0x5"
 }
 ```
 
@@ -57,10 +56,10 @@ Y3QiLCJzdWIiOiIweDE4In0.
 
 **Verifying Signature**
 ```
-KubRyQMwh9l6ux0BOPLqJj8Ag7JBmj_CmII1ttdEnw7iQEfqWEQH1j39njFyFQvvYiBcob-hptWlN4TXmkDF5mK2gJC0T7sr
-mYYr4jf3YoriGkJcWzFLYHFL4usmKLryN65AMFy7xpu16YGrVxDqePh8v7OKyjycmd8eyUoDc0r_KlYBwHB5v6TX-eoSi6Xl
-4DsGVDxahY0Mjcctt1km9ebKqyA2_YnjJHU0QwvfJ69c8SY6tt6qG8nYIu0WcLJ3ZnUsp61EwaH06UYw6NUXWXvbEUngwvcv
-KVmiKMw3I20QePddiBbitx5UtI0WntNU-S2KYCrp5bKaOqLDE5M86A
+HByb2plY3QiLCJzdWIiOiIweDUifQ.dxZsiE9WSXBHB-WenJlSK6zqgXs7ykKpQM3BfrTd_WYvfjIo26FhlPxN-Fr_3dR5-U4
+aMAw61dTNxMMBNPbD4qs8-CnJ0xfSOl8Xa5Y3p-aKpYvTPL_rPZdjcfqTua2t_sOPmZ3d8_VWkKWmdK-42ab751tmXOCrM6kY
+XoS1_APQwXKfE_q5eBUlTfrIBR29vtrBfWnpN54wR4i-Uk6DalMOduUmUNuZnYGP9ocIU4Ao1RQ8TsZjo6iIsLGM3r86KYypB
+WsiRAZPMIZjoZAxqhjRBEOaqNUpq6X3vdhQcRYLgh_36_R1QPlhofAaNKrTMvcZNHkBrBsjOB5pwf6IMQ
 
 RSASHA256(
   base64UrlEncode(header) + "." +
