@@ -2,7 +2,7 @@
 
 The project has a `private.pem` and `public.pem` file to allow the project to work out of the box with security. Please don't use these keys for your production system. The project has support for generating new private and public key files.
 
-The project also has a bare minimum user system for creating users and generating JSON Web Tokens (JWTs). This document will walk you through the entire process of apply authentication and authorization to the project. All the support for security will be found in the `Trave-Data` and `Travel-Auth` applications.
+The project also has a bare minimum user system for creating users and generating JSON Web Tokens (JWTs). This document will walk you through the entire process of apply authentication and authorization to the project. All the support for security will be found in the `Travel-Data` and `Travel-Auth` applications.
 
 ## Schema
 
