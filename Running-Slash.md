@@ -20,6 +20,10 @@ I personally add a `.slash` file to the root of the project to hold and export t
 $ source .slash
 ```
 
+## Note
+
+The use of the Send Email functionality from inside the UI will not work in this configuation. The Travel-Api service is not started and there is no way for the database (running inside the Slash) to reach the service running locally at this time.
+
 ## Makefile
 
 A `makefile` has also been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
