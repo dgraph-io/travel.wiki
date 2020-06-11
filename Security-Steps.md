@@ -66,8 +66,6 @@ This variable is defined in `schema_graphql.go` for convenience and is used by t
 
 Generating a set of public and private keys is the first thing you will want to do unless you plan to use the keys provided by the project.
 
-**Make sure the database is up and running by either using the `make up-compose` or `make up-local` commands.**
-
 To generate your own set of private and public key files, use the `keygen` command.
 
 ```
