@@ -8,7 +8,7 @@ $ cd $HOME/code/travel
 
 ## Configuration
 
-You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `compose.yaml` file for the browser based UI to work fully.
+You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `compose.yaml` file for everything to work fully.
 
 ```
 # This is the core service API.
