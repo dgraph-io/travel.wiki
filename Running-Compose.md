@@ -7,13 +7,19 @@ environment:
     - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>
 ```
 
-Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file. You will want to source this file before creating a schema or seeding the database with the `travel-admin` tooling.
+Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
 
 Example `.keys` file:
 
 ```
 #!/bin/sh
 export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+```
+
+You will want to `source` this file before creating a schema or seeding the database with the `travel-admin` tooling.
+
+```
+$ source .keys
 ```
 
 ## Commands
