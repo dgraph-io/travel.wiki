@@ -14,7 +14,7 @@ environment:
     - TRAVEL_DGRAPH_BROWSER_URL="<ENTER_URL_HERE>"
 ```
 
-Add a `.slash` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file. You will want to source this file before creating a schema or seeding the database with the `travel-admin` tooling.
+Add a `.slash` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
 
 Example `.slash` file:
 
@@ -26,6 +26,12 @@ export TRAVEL_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
 export TRAVEL_DGRAPH_BROWSER_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
 ```
 
+You will want to `source` this file before creating a schema or seeding the database with the `travel-admin` tooling.
+
+```
+$ source .slash
+```
+
 ## Maps Configuration
 
 The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose-slash.yaml` file to this environment variable for both the `travel-api` and `travel-ui`.
@@ -35,13 +41,19 @@ environment:
     - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>
 ```
 
-Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file. You will want to source this file before creating a schema or seeding the database with the `travel-admin` tooling.
+Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
 
 Example `.keys` file:
 
 ```
 #!/bin/sh
 export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+```
+
+You will want to `source` this file before creating a schema or seeding the database with the `travel-admin` tooling.
+
+```
+$ source .keys
 ```
 
 ## Commands
