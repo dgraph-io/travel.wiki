@@ -79,36 +79,55 @@ $ make slash-up
 $ make seed
 $ make slash-browse
 
-go run cmd/travel-data/main.go
-python -m webbrowser "http://localhost:81"
-cd cmd/travel-ui
-go run main.go --web-ui-host=0.0.0.0:81
+docker-compose -f compose-slash.yaml up --detach --remove-orphans
+go run cmd/travel-admin/main.go schema
+go run cmd/travel-admin/main.go seed
+python -m webbrowser "http://localhost"
 ```
 
-### Shutting Down
+### `make slash-down`
 
-Just hit <ctrl> C to stop the browser based UI service.
-
-### `make ui-local`
-
-This command will re-start the browser based UI service.
+This command will shutdown the running Docker Compose environment.
 
 ```
-$ make ui-local
+$ make slash-down
 
-cd cmd/travel-ui
-go run main.go --web-ui-host=0.0.0.0:81
+docker-compose -f compose-slash.yaml down --remove-orphans
 ```
 
-### `make browser-local`
+### Rebuilding Images and Restarts
 
-This command will re-start the browser based UI on port 81. 
+If you make a code change to either the `travel-api` or `travel-ui` services, run the following commands to restart the compose enviorment.
 
 ```
-$ make browser-local
+$ make travel-api  or  $ make travel-ui
+$ make slash-up
+```
 
-python -m webbrowser "http://localhost:81"
+If you make a change to the schema, then run following command to update the schema.
+
+```
+$ make schema
+```
+
+### `make slash-logs`
+
+This command will tail the logs from the running Docker Compose environment.
+
+```
+$ make slash-logs
+
+docker-compose -f compose-slash.yaml logs -f
+```
+
+### `make slash-browse`
+
+This command will start the browser based UI on port 80.
+
+```
+$ make slash-browse
+
+python -m webbrowser "http://localhost"
 ```
 
 ![](https://github.com/dgraph-io/travel/blob/master/wiki/ui.png)
-
