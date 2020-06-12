@@ -64,7 +64,7 @@ A `makefile` has also been provide to allow for the building, running, and testi
 $ cd $HOME/code/travel
 ```
 
-### `make run-slash`
+### `make slash-run`
 
 This command will attempt to seed the Slash database with data. Then it will open a tab in the browser for the UI and start the UI browser application.
 
