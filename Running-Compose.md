@@ -25,7 +25,6 @@ travel-ui:
     - dgraph
   environment:
     - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>   <---- LOOK HERE
-    - TRAVEL_DGRAPH_URL=dgraph-alpha:8080
 
 # This is the core service API.
   travel-ui:
@@ -40,8 +39,6 @@ travel-ui:
       - dgraph-alpha
     environment:
       - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>   <---- LOOK HERE
-      - TRAVEL_DGRAPH_URL=http://dgraph-alpha:8080
-      # - GODEBUG=gctrace=1
 ```
 
 You will also want to export the Google Map key to your terminal session so when the `travel-admin` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
