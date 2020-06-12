@@ -1,48 +1,17 @@
-## Configuration
+## Maps Configuration
 
-You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `compose.yaml` file for everything to work fully.
-
-```
-# This is the core service API.
-travel-ui:
-  container_name: travel-ui
-  networks:
-    - shared-network
-  image: travel-ui-amd64:1.0
-  ports:
-    - 80:80 # API
-    - 4080:4080 # DEBUG API
-  init: true
-  depends_on:
-    - dgraph
-  environment:
-    - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>   <---- LOOK HERE
-
-# This is the core service API.
-  travel-ui:
-    container_name: travel-ui
-    networks:
-      - shared-network
-    image: travel-ui-amd64:1.0
-    ports:
-      - 80:80 # API
-      - 4080:4080 # DEBUG API
-    depends_on:
-      - dgraph-alpha
-    environment:
-      - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>   <---- LOOK HERE
-```
-
-You will also want to export the Google Map key to your terminal session so when the `travel-admin` application is run locally, the database can be seeded. If you created the `.keys` file as described in getting started, then remember to source that file to begin.
+The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose.yaml` file to this environment variable for both the `travel-api` and `travel-ui`.
 
 ```
-$ export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
+environment:
+    - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>
 ```
 
-or
+Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file. You will want to source this file before creating a schema or seeding the database with the `travel-admin` tooling.
 
 ```
-$ source .keys
+#!/bin/sh
+export TRAVEL_API_KEYS_MAPS_KEY=<ENTER_KEY_HERE>
 ```
 
 ## Commands
