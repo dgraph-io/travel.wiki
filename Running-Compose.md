@@ -114,7 +114,7 @@ docker-compose -f compose.yaml logs -f
 This command will start the browser based UI on port 80.
 
 ```
-$ make browser
+$ make browse
 
 python -m webbrowser "http://localhost"
 ```
