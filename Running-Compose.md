@@ -69,6 +69,21 @@ $ make down
 docker-compose -f compose.yaml down --remove-orphans
 ```
 
+### Rebuilding Images and Restarts
+
+If you make a code change to either the `travel-api` or `travel-ui` services, run the following commands to restart the compose enviorment.
+
+```
+$ make travel-api  or  $ make travel-ui
+$ make up
+```
+
+If you make a change to the schema, then run following command to update the schema.
+
+```
+$ make schema
+```
+
 ### `make logs`
 
 This command will tail the logs from the running Docker Compose environment.
