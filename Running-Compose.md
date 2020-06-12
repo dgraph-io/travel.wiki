@@ -1,11 +1,3 @@
-## Makefile
-
-A `makefile` has been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
-
-```
-$ cd $HOME/code/travel
-```
-
 ## Configuration
 
 You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `compose.yaml` file for everything to work fully.
@@ -54,6 +46,12 @@ $ source .keys
 ```
 
 ## Commands
+
+A `makefile` has been provide to allow for the building, running, and testing the project. It is accessible from the root of the project.
+
+```
+$ cd $HOME/code/travel
+```
 
 ### `make all`
 
