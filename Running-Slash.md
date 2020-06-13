@@ -6,12 +6,14 @@ This project has been written to use Dgraph's new cloud based environment called
 
 Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured inside the `compose-slash.yaml` file to these environment variables for both the `travel-api` and `travel-ui`.
 
+_**NOTE: Do not use quotes when setting these values. It will cause problems.**_
+
 ```
 environment:
     - TRAVEL_DGRAPH_URL=<ENTER_SLASH_URL_HERE>
-    - TRAVEL_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
+    - TRAVEL_DGRAPH_AUTH_HEADER_NAME=X-Auth-Token
     - TRAVEL_DGRAPH_AUTH_TOKEN=<ENTER_TOKEN_HERE>
-    - TRAVEL_DGRAPH_BROWSER_URL="<ENTER_URL_HERE>"
+    - TRAVEL_DGRAPH_BROWSER_URL=<ENTER_URL_HERE>
 ```
 
 Add a `.slash` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
@@ -20,10 +22,10 @@ Example `.slash` file:
 
 ```
 #!/bin/sh
-export TRAVEL_DGRAPH_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
-export TRAVEL_DGRAPH_AUTH_HEADER_NAME="X-Auth-Token"
-export TRAVEL_DGRAPH_AUTH_TOKEN="nFkWz8OUfiU....pIIr9GP/cw="
-export TRAVEL_DGRAPH_BROWSER_URL="https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io"
+export TRAVEL_DGRAPH_URL=https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io
+export TRAVEL_DGRAPH_AUTH_HEADER_NAME=X-Auth-Token
+export TRAVEL_DGRAPH_AUTH_TOKEN=nFkWz8OUfiU....pIIr9GP/cw=
+export TRAVEL_DGRAPH_BROWSER_URL=https://12060636-087e-4a09-818a-47fd1eb4f0af.us-west-2.aws.cloud.dgraph.io
 ```
 
 You will want to `source` this file before creating a schema or seeding the database with the `travel-admin` tooling.
