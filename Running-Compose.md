@@ -1,6 +1,6 @@
 ## Maps Configuration
 
-The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose.yaml` file to this environment variable for both the `travel-api` and `travel-ui`.
+The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose.yaml` file (located under `z/compose/` to this environment variable for both the `travel-api` and `travel-ui` services.
 
 ```
 environment:
@@ -53,7 +53,7 @@ $ make up
 $ make seed
 $ make browse
 
-docker-compose -f compose.yaml up --detach --remove-orphans
+docker-compose -f z/compose/compose.yaml up --detach --remove-orphans
 go run cmd/travel-admin/main.go schema
 go run cmd/travel-admin/main.go seed
 python -m webbrowser "http://localhost"
@@ -72,6 +72,8 @@ If you make a change to the schema, then run following command to update the sch
 
 ```
 $ make schema
+
+go run app/travel-admin/main.go schema
 ```
 
 ### `make down`
@@ -81,22 +83,7 @@ This command will shutdown the running Docker Compose environment.
 ```
 $ make down
 
-docker-compose -f compose.yaml down --remove-orphans
-```
-
-### Rebuilding Images and Restarts
-
-If you make a code change to either the `travel-api` or `travel-ui` services, run the following commands to restart the compose enviorment.
-
-```
-$ make travel-api  or  $ make travel-ui
-$ make up
-```
-
-If you make a change to the schema, then run following command to update the schema.
-
-```
-$ make schema
+docker-compose -f z/compose/compose.yaml down --remove-orphans
 ```
 
 ### `make logs`
@@ -104,9 +91,9 @@ $ make schema
 This command will tail the logs from the running Docker Compose environment.
 
 ```
-$ make logs-compose
+$ make logs
 
-docker-compose -f compose.yaml logs -f
+docker-compose -f z/compose/compose.yaml logs -f
 ```
 
 ### `make browse`
