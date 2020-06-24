@@ -10,7 +10,7 @@ To install the Kustomize client follow these [instructions](https://kubernetes-s
 
 ## Configuration
 
-You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `travel-config.yaml` file for the browser based UI to work. This file can be located under `z/k8s/dev`.
+You will need to enter your [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) in the `travel-config.yaml` file for the browser based UI to work. This file can be located under `zarf/k8s/dev`.
 
 ```
 apiVersion: v1
@@ -51,7 +51,7 @@ This command will start the cluster via Docker. It assigns the name `dgraph-trav
 ```
 $ make kind-up
 
-kind create cluster --name dgraph-travel-cluster --config z/k8s/dev/kind-config.yaml
+kind create cluster --name dgraph-travel-cluster --config zarf/k8s/dev/kind-config.yaml
 ```
 
 ### `make kind-load`
@@ -72,7 +72,7 @@ This command deploys three PODS into the single node. A POD is created for the D
 ```
 $ make services
 
-kustomize build z/k8s/dev | kubectl apply -f -
+kustomize build zarf/k8s/dev | kubectl apply -f -
 ```
 
 ### `make kind-logs`
