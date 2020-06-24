@@ -1,10 +1,15 @@
 ## Maps Configuration
 
-The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose.yaml` file (located under `z/compose/` to this environment variable for both the `travel-api` and `travel-ui` services.
+The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be set inside the `compose-config.yaml` file which is located under `zarf/compose/` directory from the root of the project.
 
 ```
-environment:
-    - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>
+travel-api:
+  environment:
+    - TRAVEL_API_KEYS_MAPS_KEY=
+
+travel-ui:
+  environment:
+    - TRAVEL_API_KEYS_MAPS_KEY=
 ```
 
 Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
@@ -53,7 +58,7 @@ $ make up
 $ make seed
 $ make browse
 
-docker-compose -f z/compose/compose.yaml up --detach --remove-orphans
+docker-compose -f zarf/compose/compose.yaml up --detach --remove-orphans
 go run cmd/travel-admin/main.go schema
 go run cmd/travel-admin/main.go seed
 python -m webbrowser "http://localhost"
@@ -83,7 +88,7 @@ This command will shutdown the running Docker Compose environment.
 ```
 $ make down
 
-docker-compose -f z/compose/compose.yaml down --remove-orphans
+docker-compose -f zarf/compose/compose.yaml down --remove-orphans
 ```
 
 ### `make logs`
@@ -93,7 +98,7 @@ This command will tail the logs from the running Docker Compose environment.
 ```
 $ make logs
 
-docker-compose -f z/compose/compose.yaml logs -f
+docker-compose -f zarf/compose/compose.yaml logs -f
 ```
 
 ### `make browse`
