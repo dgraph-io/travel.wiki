@@ -4,16 +4,23 @@ This project has been written to use Dgraph's new cloud based environment called
 
 ## Slash Configuration
 
-Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured inside the `compose-slash.yaml` file (located under `z/compose`) to these environment variables for both the `travel-api` and `travel-ui`.
+Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured inside the `compose-slash-config.yaml` file which is located under `zarf/compose` directory.
 
 _**NOTE: Do not use quotes when setting these values. It will cause problems.**_
 
 ```
-environment:
-    - TRAVEL_DGRAPH_URL=<ENTER_SLASH_URL_HERE>
+travel-api:
+  environment:
+    - TRAVEL_DGRAPH_URL=
     - TRAVEL_DGRAPH_AUTH_HEADER_NAME=X-Auth-Token
-    - TRAVEL_DGRAPH_AUTH_TOKEN=<ENTER_TOKEN_HERE>
-    - TRAVEL_DGRAPH_BROWSER_URL=<ENTER_URL_HERE>
+    - TRAVEL_DGRAPH_AUTH_TOKEN=
+
+travel-ui:
+  environment:
+    - TRAVEL_DGRAPH_URL=
+    - TRAVEL_DGRAPH_AUTH_HEADER_NAME=X-Auth-Token
+    - TRAVEL_DGRAPH_AUTH_TOKEN=
+    - TRAVEL_DGRAPH_BROWSER_URL=
 ```
 
 Add a `.slash` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
@@ -36,11 +43,15 @@ $ source .slash
 
 ## Maps Configuration
 
-The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose-slash.yaml` file to this environment variable for both the `travel-api` and `travel-ui`.
-
+The [Google Maps Key](https://github.com/dgraph-io/travel/wiki/google-map-keys) needs to be configured inside the `compose-slash-config.yaml` file located under the `zarf/compose` directory.
 ```
-environment:
-    - TRAVEL_API_KEYS_MAPS_KEY=<ENTER_API_KEY>
+travel-api:
+  environment:
+    - TRAVEL_API_KEYS_MAPS_KEY=
+
+travel-ui:
+  environment:
+    - TRAVEL_API_KEYS_MAPS_KEY=
 ```
 
 Add a `.keys` file to the root of the project to hold this information. The `.gitignore` file is configured to ignore this file.
@@ -81,7 +92,7 @@ $ make slash-up
 $ make seed
 $ make slash-browse
 
-docker-compose -f z/compose/compose-slash.yaml up --detach --remove-orphans
+docker-compose -f zarf/compose/compose-slash.yaml -f zarf/compose/compose-slash-config.yaml up --detach --remove-orphans
 go run cmd/travel-admin/main.go schema
 go run cmd/travel-admin/main.go seed
 python -m webbrowser "http://localhost"
@@ -94,7 +105,7 @@ This command will start the running Docker Compose environment.
 ```
 $ make slash-up
 
-docker-compose -f z/compose/compose-slash.yaml up --detach --remove-orphans
+docker-compose -f zarf/compose/compose-slash.yaml up --detach --remove-orphans
 ```
 
 ### `make slash-down`
@@ -104,7 +115,7 @@ This command will shutdown the running Docker Compose environment.
 ```
 $ make slash-down
 
-docker-compose -f z/compose/compose-slash.yaml down --remove-orphans
+docker-compose -f zarf/compose/compose-slash.yaml down --remove-orphans
 ```
 
 ### Rebuilding Images and Restarts
@@ -131,7 +142,7 @@ This command will tail the logs from the running Docker Compose environment.
 ```
 $ make slash-logs
 
-docker-compose -f z/compose/compose-slash.yaml logs -f
+docker-compose -f zarf/compose/compose-slash.yaml logs -f
 ```
 
 ### `make slash-browse`
