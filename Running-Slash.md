@@ -4,7 +4,7 @@ This project has been written to use Dgraph's new cloud based environment called
 
 ## Slash Configuration
 
-Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured inside the `compose-slash.yaml` file to these environment variables for both the `travel-api` and `travel-ui`.
+Once you login into your Slash environment, you will create a deployment and then create an API Key. The URL to your employment and the API key need to be configured inside the `compose-slash.yaml` file (located under `z/compose`) to these environment variables for both the `travel-api` and `travel-ui`.
 
 _**NOTE: Do not use quotes when setting these values. It will cause problems.**_
 
@@ -81,10 +81,20 @@ $ make slash-up
 $ make seed
 $ make slash-browse
 
-docker-compose -f compose-slash.yaml up --detach --remove-orphans
+docker-compose -f z/compose/compose-slash.yaml up --detach --remove-orphans
 go run cmd/travel-admin/main.go schema
 go run cmd/travel-admin/main.go seed
 python -m webbrowser "http://localhost"
+```
+
+### `make slash-up`
+
+This command will start the running Docker Compose environment.
+
+```
+$ make slash-up
+
+docker-compose -f z/compose/compose-slash.yaml up --detach --remove-orphans
 ```
 
 ### `make slash-down`
@@ -94,7 +104,7 @@ This command will shutdown the running Docker Compose environment.
 ```
 $ make slash-down
 
-docker-compose -f compose-slash.yaml down --remove-orphans
+docker-compose -f z/compose/compose-slash.yaml down --remove-orphans
 ```
 
 ### Rebuilding Images and Restarts
@@ -110,6 +120,8 @@ If you make a change to the schema, then run following command to update the sch
 
 ```
 $ make schema
+
+go run app/travel-admin/main.go schema
 ```
 
 ### `make slash-logs`
@@ -119,7 +131,7 @@ This command will tail the logs from the running Docker Compose environment.
 ```
 $ make slash-logs
 
-docker-compose -f compose-slash.yaml logs -f
+docker-compose -f z/compose/compose-slash.yaml logs -f
 ```
 
 ### `make slash-browse`
