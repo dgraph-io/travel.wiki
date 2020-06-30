@@ -25,4 +25,4 @@ This project contains the following features:
 
 ## Business Problem
 
-This project is solving the problem of gathering data for any given city on the planet. For now Sydney is being used. The Travel-Data apps can run on a timer can pull new weather, advisories and places for the city. Travel-Api provides extended endpoints beyond CRUD (that is already provided by Dgraph) to support more complicated data analysis. Travel-App provides a UI to visual the data for a given city.
+This project is solving the problem of gathering data for any given city on the planet. The `travel-admin` app provides support for seeding the database, creating users and generating keys/tokens. The `travel-api` service provides a custom function for loading new cities at runtime. The `travel-ui` service provides a browser based UI to visual the data for a given city.
