@@ -21,7 +21,7 @@ This project contains the following features:
 * Continuous deployment pipeline.
 * Serverless deployments.
 * Integration with CircleCI for enterprise-level CI/CD.
-* GCP/GKE and Local Kind support for Kubernetes.
+* Kubernetes and Slash support.
 
 ## Business Problem
 
