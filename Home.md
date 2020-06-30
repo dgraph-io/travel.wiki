@@ -7,7 +7,7 @@ This project should not be considered a framework. Coding is a discovery process
 * Micro level - Since business applications require data storage this project implements Dgraph and GraphQL. The implementation facilitates the data semantics that define the data being captured and their relationships.
 * Macro level - The project architecture and design provides basic project structure and foundation for development.
 * Business logic - Defines an example Go packages that helps illustrate where value generating activities should reside and how the code will be delivered to clients.
-* Deployment and Operations - Integrates with CircleCI and GCP/GKE for serverless deployments.
+* Deployment and Operations - Integrates with CircleCI and Kubernetes for serverless deployments.
 
 ## Features
 
