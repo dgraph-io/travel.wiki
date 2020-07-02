@@ -54,6 +54,16 @@ $ make kind-up
 kind create cluster --name dgraph-travel-cluster --config zarf/k8s/dev/kind-config.yaml
 ```
 
+### `make kind-down`
+
+This command will delete the KIND cluster and everything inside of it.
+
+```
+$ make kind-down
+
+kind delete cluster --name dgraph-travel-cluster
+```
+
 ### `make kind-load`
 
 This command loads the `travel-api` and `travel-ui` containers into the k8s environment. The Dgraph container doesn't need to be loaded since K8s can find them in the Docker registery.
@@ -147,14 +157,4 @@ This command will launch the browser based UI on port 80.
 $ make browser
 
 python -m webbrowser "http://localhost"
-```
-
-### `make kind-down`
-
-This command will delete the KIND cluster and everything inside of it.
-
-```
-$ make kind-down
-
-kind delete cluster --name dgraph-travel-cluster
 ```
