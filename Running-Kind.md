@@ -75,6 +75,49 @@ $ make services
 kustomize build zarf/k8s/dev | kubectl apply -f -
 ```
 
+### `make kind-status`
+
+The command provides status information about the cluster. It is useful when loading new instances of the serivces.
+
+```
+$ make kind-status
+
+kubectl get nodes
+kubectl get pods --watch
+```
+
+### `make kind-status-full`
+
+The command provides detailed information about the services running inside the sales-api pod. Useful for debugging loading issues.
+
+```
+$ make kind-status-full
+
+kubectl describe pod -lapp=travel
+```
+
+### `make kind-api`
+
+This command provides a mechanism for building, loading and updating code changes from the `travel-api` service inside the running k8s environment.
+```
+$ make kind-api
+
+-- Builds new docker image for the `travel-api`
+kind load docker-image travel-api-amd64:1.0 --name dgraph-travel-cluster
+kubectl delete pods -lapp=travel
+```
+
+### `make kind-ui`
+
+This command provides a mechanism for building, loading and updating code changes from the `travel-ui` service inside the running k8s environment.
+```
+$ make kind-ui
+
+-- Builds new docker image for the `travel-ui`
+kind load docker-image travel-ui-amd64:1.0 --name dgraph-travel-cluster
+kubectl delete pods -lapp=travel
+```
+
 ### `make kind-logs`
 
 If you want to see the logs from the `travel-api` or `travel-ui` services this command will provide them.
