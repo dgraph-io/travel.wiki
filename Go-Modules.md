@@ -1,10 +1,13 @@
 ## Updating Dependencies
 
-Using the `go mod tidy` and `go mod vendor` commands will keep your dependencies up to date. It is recommended this is done on a reasonable cadence. There are lots if way to target specific dependencies to update as well.
+Using the `go get`, `go mod tidy` and `go mod vendor` commands will keep your dependencies up to date. It is recommended this is done on a reasonable cadence. There are lots of ways to target specific dependencies to update as well.
 
-[Modules Wiki](https://github.com/golang/go/wiki/Modules)
+See these resources for more information:
 
-To quickly update all the dependencies to latest versions, run this commands.
+- [Modules Wiki](https://github.com/golang/go/wiki/Modules)
+- [Modules Part 03: Minimal Version Selection: Upgrading Dependencies](https://www.ardanlabs.com/blog/2019/12/modules-03-minimal-version-selection.html#upgrading-dependencies)
+
+To quickly update all the dependencies to latest versions, run these commands.
 
 ```
 $ cd $HOME/code/service
