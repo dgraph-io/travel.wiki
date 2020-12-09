@@ -51,7 +51,7 @@ This command will start the cluster via Docker. It assigns the name `dgraph-trav
 ```
 $ make kind-up
 
-kind create cluster --name dgraph-travel-cluster --config zarf/k8s/dev/kind-config.yaml
+kind create cluster --image kindest/node:v1.20.0 --name dgraph-travel-cluster --config z/k8s/dev/kind-config.yaml
 ```
 
 ### `make kind-down`
