@@ -69,7 +69,7 @@ Generating a set of public and private keys is the first thing you will want to 
 To generate your own set of private and public key files, use the `keygen` command.
 
 ```
-$ cd $HOME/code/travel/cmd/travel-auth
+$ cd $HOME/code/travel/app/travel-admin
 $ go run main.go keygen
 
 OUTPUT:
@@ -104,7 +104,7 @@ DATA : 2020/06/10 14:48:42.752647 main.go:136: main: Completed
 Adding a user requires four piece of information: username, email, password, role. The current roles that will be used with the application are: ADMIN, MUTATE, QUERY.
 
 ```
-$ cd $HOME/code/travel/cmd/travel-auth
+$ cd $HOME/code/travel/app/travel-admin
 $ go run main.go adduser bill bill@ardanlabs.com gopher ADMIN
 
 OUTPUT:
@@ -116,7 +116,7 @@ user id: 0x03
 Generating a JWT requires a user to already exist in the database. This requires three pieces of information: user-email, private-key-file, algorithm. The algorithm choices are: RS256 or HA256. I recommend using RS256.
 
 ```
-$ cd $HOME/code/travel/cmd/travel-auth
+$ cd $HOME/code/travel/app/travel-admin
 $ go run main.go gentoken bill@ardanlabs.com ../../private.pem RS256
 
 OUTPUT:
