@@ -47,7 +47,7 @@ There is a git pre-commit hook to catch commits for files that contain the Googl
 
 ```
 $ cd $HOME/code/travel
-$ make install-hook
+$ make install-hooks
 ```
 
 ## Keys File
